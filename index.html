@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Abir ??</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    overflow:hidden;
+    background:linear-gradient(45deg,#ffe6eb,#ffd1dc);
+    transition:1s;
+}
+
+.screen{display:none;}
+.active{display:block;}
+
+h1{font-size:2.5rem;}
+h2{margin-top:20px;}
+
+button{
+    padding:15px 30px;
+    margin:10px;
+    font-size:1.3rem;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{transform:scale(1.1);}
+
+.yes{background:#ff4d6d;color:white;}
+.no{background:#ccc;}
+
+.dark{background:black;color:red;}
+.romantic{background:linear-gradient(45deg,#ff9a9e,#fecfef);}
+
+/* ???? */
+.floating{
+    position:absolute;
+    pointer-events:none;
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(100vh);opacity:1;}
+    100%{transform:translateY(-100px);opacity:0;}
+}
+
+#yesGrow{transition:0.3s;}
+
+.message{
+    font-size:1.4rem;
+    max-width:600px;
+    margin:auto;
+    line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Screens -->
+
+<div id="s1" class="screen active">
+<h1>Hi, Abir ??<br>Did you know me?</h1>
+<button class="yes" onclick="goLove()">Yes</button>
+<button class="no" onclick="goNo()">No</button>
+</div>
+
+<div id="s2" class="screen">
+<h1>I, Nadji... I'm sad you didn't know me ??</h1>
+<button onclick="goSorry()">Sorry ??</button>
+</div>
+
+<div id="s3" class="screen">
+<h1>?? I forgave you because I love you ??</h1>
+<button onclick="goQuestion()">Continue ??</button>
+</div>
+
+<div id="s4" class="screen">
+<h1>Do you love me? ??</h1>
+<button id="yesGrow" class="yes" onclick="goFinal()">YES</button>
+<button class="no" onclick="growYes()">NO</button>
+</div>
+
+<div id="s5" class="screen">
+<h1>?? I KNEW IT ??</h1>
+<h2>You are my queen forever ??</h2>
+<button onclick="nextStory()">Continue ??</button>
+</div>
+
+<div id="s6" class="screen">
+<div class="message">
+?? From the first moment...<br>
+I felt something special ??<br><br>
+You are not just someone...<br>
+You are everything ?
+</div>
+<button onclick="nextStory2()">Continue ??</button>
+</div>
+
+<div id="s7" class="screen">
+<div class="message">
+I don't want anyone else...<br>
+Only you ??<br><br>
+And I will always choose you ??
+</div>
+<button onclick="nextStory3()">Continue ??</button>
+</div>
+
+<div id="s8" class="screen">
+<div class="message">
+So today...<br><br>
+<strong>I LOVE YOU ABIR ??</strong>
+</div>
+<button onclick="goLast()">Final ??</button>
+</div>
+
+<!-- FINAL -->
+<div id="s9" class="screen">
+<h1>?? Stay with me forever ??</h1>
+
+<a href="https://www.instagram.com/exe.nadji/" target="_blank">
+<button class="yes">Open Instagram ??</button>
+</a>
+
+<br><br>
+
+<button onclick="playMusic()">Play Music ??</button>
+</div>
+
+<!-- Audio effects -->
+<audio id="click" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+<audio id="sad" src="https://www.soundjay.com/human/sounds/scream-01.mp3"></audio>
+
+<!-- Turkish romantic song -->
+<audio id="music" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3f1b5c8f7a.mp3?filename=romantic-music-ambient-11093.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function play(x){document.getElementById(x).play();}
+
+function show(id){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+/* hearts */
+setInterval(()=>{
+let shapes=["??","??","??","??","??"];
+let el=document.createElement("div");
+el.className="floating";
+el.innerHTML=shapes[Math.floor(Math.random()*shapes.length)];
+el.style.left=Math.random()*100+"%";
+el.style.fontSize=(20+Math.random()*25)+"px";
+el.style.animationDuration=(4+Math.random()*4)+"s";
+document.body.appendChild(el);
+setTimeout(()=>el.remove(),8000);
+},200);
+
+/* flow */
+function goNo(){
+play('sad');
+document.body.className="dark";
+show('s2');
+}
+
+function goSorry(){
+play('click');
+document.body.className="romantic";
+show('s3');
+}
+
+function goLove(){play('click');show('s4');}
+function goQuestion(){show('s4');}
+
+function goFinal(){play('click');show('s5');}
+
+let size=1;
+function growYes(){
+size+=0.5;
+document.getElementById("yesGrow").style.transform="scale("+size+")";
+}
+
+function nextStory(){show('s6');}
+function nextStory2(){show('s7');}
+function nextStory3(){show('s8');}
+function goLast(){show('s9');}
+
+/* ????? ???????? */
+function playMusic(){
+let m=document.getElementById("music");
+m.play();
+play('click');
+}
+</script>
+
+</body>
+</html>
